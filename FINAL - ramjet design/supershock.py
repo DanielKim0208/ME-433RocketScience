@@ -14,6 +14,12 @@ def BetaTheta (m, gamma, theta):
     tanBeta_weak = tanBeta_numerator_weak/tanBeta_denominator
     return np.rad2deg(np.arctan(tanBeta_strong)), np.rad2deg(np.arctan(tanBeta_weak))
 
+def Thetabeta (m, gamma, beta):
+    M = m **2
+    Beta = np.deg2rad(beta)
+    tanTheta = 2 * (1/ np.tan(Beta)) * (M * np.sin(Beta)**2 -1)/(M*(gamma + np.cos(2*Beta))+2)
+    return np.rad2deg(np.atan(tanTheta))
+
 def ObliqueShock(M_1,gamma, theta):
     #Function that takes incoming Mach Number(M_1), ratio of specific heats(gamma), and turning angle(theta)
     #to return pressure ratio(P), temperature ratio(T), and outgoing Mach number(M_2)
