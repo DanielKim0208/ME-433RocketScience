@@ -25,7 +25,7 @@ def ObliqueShock(M_1,gamma, theta):
     #to return pressure ratio(P), temperature ratio(T), and outgoing Mach number(M_2)
     # In the process, calculate normal element of M_1 denoted M_1_n
     # In the process, calculate density ratio Rho
-    beta_strong, beta_weak = BetaTheta(M_1, gamma, theta)
+    beta_strong, beta_weak = BetaFromTheta(M_1, gamma, theta)
 
 
     # M_1_n and Rho calculation
