@@ -17,12 +17,6 @@ def MachFromArea (A_ratio, gamma, type):
     else:
         return brentq(f, 1, 10)
 
-
-# I verified Using the NASA Isentropic Flow calculator : https://www.grc.nasa.gov/www/k-12/airplane/isentrop.html
-print(MachFromArea(1.1, 1.4, "subsonic"))   
-print(MachFromArea(2.0, 1.4, "supersonic"))  
-
-
 #The function finds Mach number from the given pressure ratio. It sweeps only from 0.528 to 1, to not account for the supersonic case. 
 def MachFromPressure(P_ratio, gamma): 
     def f(m_i): 
