@@ -1,7 +1,7 @@
 import numpy as np 
 from scipy.optimize import brentq 
 
-def BetaTheta (m, gamma, theta):
+def BetaFromTheta (m, gamma, theta):
     Theta = np.deg2rad(theta)
     M = m ** 2
     L = np.sqrt(((M-1) ** 2 - 3 * (1 + ((gamma - 1)/2)*M) * (1 + ((gamma + 1)/2)*M) * np.tan(Theta) ** 2))
@@ -14,7 +14,7 @@ def BetaTheta (m, gamma, theta):
     tanBeta_weak = tanBeta_numerator_weak/tanBeta_denominator
     return np.rad2deg(np.arctan(tanBeta_strong)), np.rad2deg(np.arctan(tanBeta_weak))
 
-def Thetabeta (m, gamma, beta):
+def ThetaFromBeta (m, gamma, beta):
     M = m **2
     Beta = np.deg2rad(beta)
     tanTheta = 2 * (1/ np.tan(Beta)) * (M * np.sin(Beta)**2 -1)/(M*(gamma + np.cos(2*Beta))+2)
