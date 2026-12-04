@@ -46,6 +46,34 @@ def ObliqueShock(M_1,gamma, theta):
 
     return P, T, M_2, stagLoss
 
+#Normal Shock function from HW5
+def NormalShock(m_1, gamma):
+    # This function calculates the mach after the normal shock using the Normal Shock relations
+ def NSMach(m_1, gamma): 
+    M = m_1 ** 2 
+    Mach = ((gamma -1) * M + 2)/(2 * gamma * M - (gamma - 1))
+    return np.sqrt(Mach)
+
+ #This function calculates the pressure ratio P2/P1 after the normal shock using the Normal Shock relations
+ def NSPressure(m_1, gamma): 
+    M = m_1 **2 
+    return (2* gamma * M - (gamma -1)) / (gamma + 1)
+
+ #This function calculates the stag pressure ratio
+ def NSStagPressure(m_1, gamma): 
+    M = m_1 ** 2
+    relation = ((((gamma + 1) * M)/((gamma -1)*M + 2)) ** (gamma/(gamma -1))) * ((gamma +1)/((2*gamma*M)-(gamma-1))) ** (1/(gamma-1))
+    return relation
+ 
+ def NSTemperature(m_1, gamma): 
+    M = m_1 ** 2 
+    relation = ((2*gamma*M - (gamma -1))*((gamma-1)*M+2))/((gamma+1)**2*M)
+    return relation
+
+ return NSPressure(m_1, gamma), NSTemperature(m_1,gamma), NSMach(m_1, gamma), NSStagPressure(m_1,gamma)
+
+
+
 #Takes in m and gamma to return nu_m, deflection angle in radian
 def PrandtlMeyer (m, gamma): 
     M = m **2 
