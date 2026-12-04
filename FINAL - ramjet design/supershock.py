@@ -99,3 +99,6 @@ def ExpansionWave(m_i, gamma, theta, P_i):
     P_2 = P_i/P_ratio 
 
     return P_2, m_2
+
+
+print("supersonic functions compile complete")
