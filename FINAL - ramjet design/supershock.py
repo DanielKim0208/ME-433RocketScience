@@ -72,7 +72,8 @@ def NormalShock(m_1, gamma):
 
  def NSDensity(m_1, gamma): 
     M = m_1**2 
-    (gamma+1)*M/(2 + (gamma - 1)*M)
+    relation = (gamma+1)*M/(2 + (gamma - 1)*M)
+    return relation
 
  return NSPressure(m_1, gamma), NSTemperature(m_1,gamma), NSMach(m_1, gamma), NSDensity(m_1,gamma), NSStagPressure(m_1,gamma)
 
