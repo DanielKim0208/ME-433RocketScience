@@ -44,7 +44,7 @@ def ObliqueShock(M_1,gamma, theta):
     stagLoss_pt2 = ((gamma+1)/(2 * gamma * M - (gamma - 1))) ** (1/(gamma-1))
     stagLoss = stagLoss_pt1 * stagLoss_pt2
 
-    return P, T, M_2, stagLoss
+    return P, T, M_2, Rho, stagLoss
 
 #Normal Shock function from HW5
 def NormalShock(m_1, gamma):
@@ -70,7 +70,11 @@ def NormalShock(m_1, gamma):
     relation = ((2*gamma*M - (gamma -1))*((gamma-1)*M+2))/((gamma+1)**2*M)
     return relation
 
- return NSPressure(m_1, gamma), NSTemperature(m_1,gamma), NSMach(m_1, gamma), NSStagPressure(m_1,gamma)
+ def NSDensity(m_1, gamma): 
+    M = m_1**2 
+    (gamma+1)*M/(2 + (gamma - 1)*M)
+
+ return NSPressure(m_1, gamma), NSTemperature(m_1,gamma), NSMach(m_1, gamma), NSDensity(m_1,gamma), NSStagPressure(m_1,gamma)
 
 
 
